@@ -6,11 +6,13 @@ I build systems that have to recover when a model times out, a connection drops 
 
 ## [AgentReliabilityBench](https://github.com/AreebMianoor/AgentReliabilityBench)
 
-**[What Happens When an AI Agent Stops Waiting? →](https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/research/when-an-agent-stops-waiting.md)**
+**[Exactly one order. The wrong worker wrote it.](https://areebmianoor.github.io/AgentReliabilityBench/)**
 
-A runner returned at 10.390 seconds. Its tool finished at 28.028 seconds. In between, a gateway reported that a plugin reload had succeeded. I built a set of experiments to find out what an operator can safely infer from events like these.
+I cancelled a tool after it dispatched an order, handed the job to a replacement, then let the original worker finish. In 10 of 10 forced handoffs, the unique key kept the order count at one while the old worker wrote it. Checking ownership inside the write transaction stopped all 10 stale writes.
 
-The public archive covers nine projects, with 182 records across 11 datasets. It includes synthetic tools, controls, raw event sequences and an [offline audit](https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/audit.py).
+[Agent Recovery Conformance](https://github.com/AreebMianoor/AgentReliabilityBench/releases/tag/v0.5.0) runs 140 controlled trials through the OpenAI Agents SDK and Pydantic AI with scripted models. In 20 paired cases, resuming from a confirmed receipt took 40 model calls versus 60 for a full retry.
+
+[Reproduce the handoff](https://github.com/AreebMianoor/AgentReliabilityBench/blob/v0.5.0/REPRODUCE.md) · [Hear a 960 ms voice replay](https://areebmianoor.github.io/AgentReliabilityBench/#voice) · [What happens when an agent stops waiting?](https://github.com/AreebMianoor/AgentReliabilityBench/blob/main/research/when-an-agent-stops-waiting.md)
 
 | Research question | Selected evidence |
 |---|---|
